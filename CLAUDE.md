@@ -3,6 +3,7 @@
 ## Docs
 
 - `PRD.md`: product scope, business rules and open product questions. Read it before you add or change behavior that an API user can see. If the task depends on an open question, ask the user.
+- `ROADMAP.md`: read it when you choose, start or finish a planned task.
 
 ## Checks
 
