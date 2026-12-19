@@ -1,5 +1,5 @@
 # Roadmap
 
-- in progress: API documentation: an OpenAPI description in `docs/openapi.yaml` and a Swagger UI page; when an endpoint changes, the description is updated together with the code (spec: `specs/api-docs.md`)
+- done: API documentation: an OpenAPI description in `docs/openapi.yaml` and a Swagger UI page; when an endpoint changes, the description is updated together with the code (spec: `specs/api-docs.md`)
 - todo: sort the media list by rating
 - todo: filter the media list by type

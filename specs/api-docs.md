@@ -22,7 +22,7 @@ A developer opens one page, reads how the API works and tries every operation th
 - It covers every `/auth` and `/media` operation, and nothing that the API does not have.
 - It is in English and matches what the API does now.
 - Each operation lists every 400, 401, 404 and 409 response that a client can cause there, each with an example.
-- The introduction describes 500 and rare errors such as 413, once for all operations.
+- The introduction describes 500 and rare errors such as 413, once for all operations. This includes the 400 for a JSON body with a syntax error, which every operation can return.
 - The introduction explains how to log in on the page: run the login operation. The session is a cookie that a user cannot type into the page.
 - It states that a rating for an item that is not completed gives 400.
 - It states that another user's item gives the same 404 as a missing item.

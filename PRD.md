@@ -15,6 +15,7 @@ People who want to keep track of what they plan to read, watch or play, and what
 - **Progress:** give each item a status: `planned`, `in_progress` or `completed`.
 - **Rating:** rate items.
 - **Browsing:** page through the list and filter it by status.
+- **API documentation:** read how the API works and try every operation on the `/docs` page.
 
 ## Business rules
 

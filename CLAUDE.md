@@ -14,6 +14,8 @@ A code change is done when all of these pass:
 - `npm run typecheck`
 - `npm run format:check`
 
+A change to an endpoint also updates `docs/openapi.yaml` in the same change. Compare the description with the code: the change is done only when the paths, fields, limits and response codes match. No test checks this.
+
 ## Reuse before you write
 
 Request handling:
