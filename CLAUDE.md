@@ -4,6 +4,7 @@
 
 - `PRD.md`: product scope, business rules and open product questions. Read it before you add or change behavior that an API user can see. If the task depends on an open question, ask the user.
 - `ROADMAP.md`: read it when you choose, start or finish a planned task.
+- `specs/`: one spec per feature. Read the feature's spec before you plan, build, change or review that feature.
 
 ## Checks
 
