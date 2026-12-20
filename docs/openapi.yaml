@@ -224,21 +224,34 @@ paths:
         Returns one page of the user's items. The newest items come first,
         unless `sort=rating` is used.
 
-        - The `status` filter and `sort` work together. The whole filtered list
-          is sorted first and then divided into pages.
+        - With both `status` and `type`, an item must match both filters.
+        - The filters and `sort` work together. The whole filtered list is
+          sorted first and then divided into pages. `totalItems` and
+          `totalPages` count only the items that match the filters.
         - An unsupported `sort` value is ignored, and the newest items come
-          first. An invalid `status`, `page` or `perPage` gives 400.
-        - A page after the last one is not an error: `items` is an empty list.
+          first. An invalid `status`, `type`, `page` or `perPage` gives 400,
+          also when `sort` is used.
+        - When no item matches, `items` is an empty list, and `totalItems` and
+          `totalPages` are 0.
+        - A page after the last one is not an error: `items` is an empty list,
+          and the totals do not change.
         - An unknown query parameter is ignored.
 
-        Current behavior: the only filter is `status`, and the only sorting is
-        by rating, from the highest to the lowest.
+        Current behavior: the only filters are `status` and `type`, and the
+        only sorting is by rating, from the highest to the lowest.
       parameters:
         - name: status
           in: query
           description: Return only items with this status.
           schema:
             $ref: "#/components/schemas/MediaStatus"
+        - name: type
+          in: query
+          description: >-
+            Return only items of this type. One request accepts one type. An
+            empty value, several values or different letter case give 400.
+          schema:
+            $ref: "#/components/schemas/MediaType"
         - name: sort
           in: query
           description: >-
@@ -319,6 +332,10 @@ paths:
                     - >-
                       Invalid option: expected one of
                       "planned"|"in_progress"|"completed"
+                  type:
+                    - >-
+                      Invalid option: expected one of
+                      "book"|"movie"|"series"|"game"
                   page: ["Too small: expected number to be >=1"]
                   perPage: ["Too big: expected number to be <=100"]
         "401":
