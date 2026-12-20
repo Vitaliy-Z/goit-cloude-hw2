@@ -221,18 +221,33 @@ paths:
       operationId: listMedia
       summary: List media items
       description: |
-        Returns one page of the user's items, the newest first.
+        Returns one page of the user's items. The newest items come first,
+        unless `sort=rating` is used.
 
+        - The `status` filter and `sort` work together. The whole filtered list
+          is sorted first and then divided into pages.
+        - An unsupported `sort` value is ignored, and the newest items come
+          first. An invalid `status`, `page` or `perPage` gives 400.
         - A page after the last one is not an error: `items` is an empty list.
         - An unknown query parameter is ignored.
 
-        Current behavior: the only filter is `status`, and the order is fixed.
+        Current behavior: the only filter is `status`, and the only sorting is
+        by rating, from the highest to the lowest.
       parameters:
         - name: status
           in: query
           description: Return only items with this status.
           schema:
             $ref: "#/components/schemas/MediaStatus"
+        - name: sort
+          in: query
+          description: >-
+            Sort by rating, from the highest to the lowest. Items without a
+            rating come last. Items with the same rating, and items without a
+            rating, are ordered the newest first.
+          schema:
+            type: string
+            enum: [rating]
         - name: page
           in: query
           description: Page number. The first page is 1.

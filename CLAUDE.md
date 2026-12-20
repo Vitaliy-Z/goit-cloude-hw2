@@ -6,6 +6,8 @@
 - `ROADMAP.md`: read it when you choose, start or finish a planned task.
 - `specs/`: one spec per feature. Read the feature's spec before you plan, build, change or review that feature.
 
+When you write or change documentation, use the `/mattpocock-skills:writing-for-agents` skill.
+
 ## Checks
 
 A code change is done when all of these pass:

@@ -30,6 +30,8 @@ export const updateMediaSchema = z
 
 export const listMediaQuerySchema = z.object({
   status: mediaStatusSchema.optional(),
+  // An unsupported value is ignored on purpose: see specs/sort-by-rating.md.
+  sort: z.enum(["rating"]).optional().catch(undefined),
   page: z.coerce.number().int().min(1).default(1),
   perPage: z.coerce.number().int().min(1).max(100).default(20),
 });

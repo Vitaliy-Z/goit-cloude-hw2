@@ -14,7 +14,7 @@ People who want to keep track of what they plan to read, watch or play, and what
 - **Media list:** add, view, edit and delete items.
 - **Progress:** give each item a status: `planned`, `in_progress` or `completed`.
 - **Rating:** rate items.
-- **Browsing:** page through the list and filter it by status.
+- **Browsing:** page through the list, filter it by status and sort it by rating.
 - **API documentation:** read how the API works and try every operation on the `/docs` page.
 
 ## Business rules
@@ -45,7 +45,10 @@ The product owner confirmed the rules marked **(confirmed)**. The other rules de
 
 ### List
 
-- The newest items come first.
+- Without sorting, the newest items come first.
+- Sorting by rating goes from the highest rating to the lowest. Items without a rating stay in the list, after all rated items. Items with the same rating, and items without a rating, are ordered the newest first. **(confirmed)**
+- Sorting works together with the status filter and pages: the whole filtered list is sorted, then divided into pages. **(confirmed)**
+- An unsupported sorting value is ignored, and the list comes in the order without sorting. **(confirmed)**
 - A page has 20 items by default and 100 at most.
 
 ### Language
@@ -61,7 +64,7 @@ The product owner has not answered these. "Now" is the current behavior of the c
 3. Which completion date applies when an item is completed again? Now: the new date. The first date is lost.
 4. Can a user set the completion date? Now: no, only the system sets it.
 5. Can a user have duplicate items, for example the same title and type twice? Now: yes.
-6. Which filters, sorting and search does the list need? Now: only a filter by status, with a fixed order.
+6. Which other filters, other sorting and search does the list need? Now: only a filter by status and sorting by rating, from the highest.
 7. Does a password need more than a minimum length? Now: no.
 8. Is there a limit on the number of active sessions per user? Now: no.
 9. Does a user need to log out on all devices at once? Now: not possible.
