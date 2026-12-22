@@ -5,6 +5,7 @@
 - `PRD.md`: product scope, business rules and open product questions. Read it before you add or change behavior that an API user can see. If the task depends on an open question, ask the user.
 - `ROADMAP.md`: read it when you choose, start or finish a planned task.
 - `specs/`: one spec per feature. Read the feature's spec before you plan, build, change or review that feature.
+- `docs/openapi.yaml`: the API description. Update it in the same change as any endpoint change: paths, fields, limits and response codes.
 
 When you write or change documentation, use the `/mattpocock-skills:writing-for-agents` skill.
 
@@ -16,7 +17,7 @@ A code change is done when all of these pass:
 - `npm run typecheck`
 - `npm run format:check`
 
-A change to an endpoint also updates `docs/openapi.yaml` in the same change. Compare the description with the code: the change is done only when the paths, fields, limits and response codes match. No test checks this.
+A change to an endpoint is done only when `docs/openapi.yaml` matches the code: compare the paths, fields, limits and response codes. No test checks this.
 
 ## Reuse before you write
 
